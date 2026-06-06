@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alka G ✦ Internship Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ffd6e8;
+    --pink-deep:#ff9ec4;
+    --blush:#fff0f6;
+    --lavender:#e6d9ff;
+    --lavender-deep:#b89dff;
+    --purple:#8b6fcb;
+    --cream:#fff8f3;
+    --ink:#5a3a6b;
+    --soft-ink:#7a6090;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(180deg,#fff0f6 0%,#f3e8ff 50%,#fff0f6 100%);
+    color:var(--ink);
+    overflow-x:hidden;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 32 32'><path d='M16 4 L20 12 L28 14 L22 20 L24 28 L16 24 L8 28 L10 20 L4 14 L12 12 Z' fill='%23ff9ec4' stroke='%238b6fcb' stroke-width='1.5'/></svg>") 14 14, auto;
+  }
+
+  /* ===== Soft background blobs ===== */
+  .blob{
+    position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none;
+    animation:drift 18s ease-in-out infinite;
+  }
+  .blob.b1{width:380px;height:380px;background:var(--pink);top:-80px;left:-60px;}
+  .blob.b2{width:420px;height:420px;background:var(--lavender);top:40%;right:-100px;animation-delay:-6s;}
+  .blob.b3{width:340px;height:340px;background:#ffd6e8;bottom:-60px;left:30%;animation-delay:-12s;}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(30px,-20px) scale(1.08);}
+  }
+
+  /* ===== Subtle web overlay (cute spidey hint) ===== */
+  .corner-web{position:fixed;width:170px;height:170px;z-index:2;pointer-events:none;opacity:.4;}
+  .corner-web.tl{top:-15px;left:-15px;}
+  .corner-web.br{bottom:-15px;right:-15px;transform:scale(-1,-1);}
+
+  /* ===== Floating cute emojis ===== */
+  .float{position:fixed;font-size:20px;animation:rise 14s linear infinite;pointer-events:none;z-index:1;opacity:.55;}
+  @keyframes rise{
+0%{transform:translateY(110vh) rotate(0);}
+    100%{transform:translateY(-10vh) rotate(360deg);}
+  }
+
+  /* ===== Navigation ===== */
+  nav{
+    position:fixed;top:18px;left:50%;transform:translateX(-50%);
+    background:rgba(255,255,255,.8);
+    backdrop-filter:blur(14px);
+    padding:10px 22px;border-radius:50px;
+    display:flex;gap:14px;align-items:center;
+    box-shadow:0 8px 30px rgba(184,157,255,.25);
+    z-index:100;border:2px solid #fff;
+  }
+  nav a{
+    text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;
+    padding:6px 14px;border-radius:50px;transition:.3s;
+  }
+  nav a:hover{background:var(--pink-deep);color:#fff;transform:translateY(-2px);}
+  .logo{font-family:'Bagel Fat One',cursive;color:var(--pink-deep);font-size:18px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:130px 6% 60px;position:relative;z-index:5;gap:60px;flex-wrap:wrap;
+  }
+  .hero-text{max-width:540px;}
+  .hello{
+    font-family:'Caveat',cursive;font-size:32px;color:var(--purple);
+    transform:rotate(-3deg);display:inline-block;
+  }
+  .hero h1{
+    font-family:'Bagel Fat One',cursive;
+    font-size:76px;line-height:1;margin:8px 0 14px;
+    background:linear-gradient(135deg,var(--pink-deep) 0%,var(--lavender-deep) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero h1 .dot{color:var(--pink-deep);}
+  .tagline{
+    font-family:'Caveat',cursive;font-size:30px;color:var(--purple);
+    margin-bottom:20px;line-height:1.3;
+  }
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+  .badge{
+    background:#fff;padding:7px 16px;border-radius:50px;font-size:13px;
+    border:1.5px dashed var(--pink-deep);color:var(--purple);font-weight:500;
+  }
+  .cta{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--pink-deep),var(--lavender-deep));
+color:#fff;
+    padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:500;
+    box-shadow:0 8px 22px rgba(255,158,196,.45);transition:.3s;
+    border:2px solid #fff;
+  }
+  .cta:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 12px 28px rgba(184,157,255,.6);}
+
+  /* ===== Decorative art circle (instead of profile pic) ===== */
+  .art-wrap{position:relative;}
+  .art-circle{
+    width:320px;height:320px;border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 30%, #fff 0%, var(--blush) 40%, var(--lavender) 100%);
+    border:8px solid #fff;
+    box-shadow:
+      0 0 0 5px var(--pink-deep),
+      0 0 0 10px #fff,
+      0 0 0 13px var(--lavender-deep),
+      0 25px 50px rgba(184,157,255,.4);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    animation:bob 4s ease-in-out infinite;
+  }
+  .art-circle::before{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,158,196,.4) 0 6px, transparent 7px),
+      radial-gradient(circle at 15% 75%, rgba(184,157,255,.5) 0 5px, transparent 6px),
+      radial-gradient(circle at 85% 85%, rgba(255,158,196,.4) 0 4px, transparent 5px),
+      radial-gradient(circle at 25% 25%, rgba(184,157,255,.4) 0 3px, transparent 4px);
+  }
+  .art-inner{text-align:center;padding:20px;z-index:1;position:relative;}
+  .art-emoji{
+    font-size:64px;display:block;margin-bottom:10px;
+    animation:wiggle 3s ease-in-out infinite;
+  }
+  .art-title{
+    font-family:'Bagel Fat One',cursive;font-size:28px;
+    background:linear-gradient(135deg,var(--pink-deep),var(--lavender-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:6px;
+  }
+  .art-sub{
+    font-family:'Caveat',cursive;font-size:18px;color:var(--purple);
+  }
+  .art-dots{display:flex;justify-content:center;gap:6px;margin-top:14px;}
+  .art-dots span{
+    width:8px;height:8px;border-radius:50%;background:var(--pink-deep);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+.art-dots span:nth-child(2){background:var(--lavender-deep);animation-delay:.2s;}
+  .art-dots span:nth-child(3){background:var(--purple);animation-delay:.4s;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.6;}50%{transform:scale(1.4);opacity:1;}}
+
+  .sticker{
+    position:absolute;background:#fff;padding:8px 16px;border-radius:50px;
+    font-family:'Caveat',cursive;font-size:20px;color:var(--pink-deep);
+    box-shadow:0 6px 18px rgba(184,157,255,.25);border:2px solid var(--pink);
+  }
+  .sticker.s1{top:-5px;right:-25px;transform:rotate(12deg);}
+  .sticker.s2{
+    bottom:10px;left:-45px;transform:rotate(-8deg);
+    background:linear-gradient(135deg,var(--lavender-deep),var(--purple));
+    color:#fff;border-color:#fff;
+  }
+
+  /* tiny hanging spider for cute spidey touch */
+  .hanging-spider{
+    position:absolute;top:-150px;right:50px;width:1.5px;height:150px;
+    background:var(--purple);opacity:.5;
+  }
+  .hanging-spider::after{
+    content:'🕷️';position:absolute;bottom:-18px;left:-13px;font-size:24px;
+    animation:swing 3s ease-in-out infinite;transform-origin:top center;
+  }
+  @keyframes swing{0%,100%{transform:rotate(-12deg);}50%{transform:rotate(12deg);}}
+
+  /* ===== Section base ===== */
+  section{
+    padding:80px 6%;position:relative;z-index:5;
+  }
+  .sec-title{
+    text-align:center;margin-bottom:50px;
+  }
+  .sec-title h2{
+    font-family:'Bagel Fat One',cursive;font-size:50px;
+    background:linear-gradient(135deg,var(--pink-deep),var(--lavender-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    display:inline-block;
+  }
+  .sec-title .hearts{font-size:24px;margin:0 12px;}
+  .sec-title p{font-family:'Caveat',cursive;font-size:24px;color:var(--purple);margin-top:6px;}
+
+  /* ===== About ===== */
+  .about-grid{
+    max-width:1100px;margin:auto;display:grid;
+    grid-template-columns:1fr 1fr;gap:24px;
+  }
+.about-card{
+    background:rgba(255,255,255,.75);backdrop-filter:blur(10px);
+    padding:30px;border-radius:28px;
+    border:2px solid #fff;
+    box-shadow:0 10px 30px rgba(255,158,196,.15);
+    transition:.3s;position:relative;overflow:hidden;
+  }
+  .about-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 38px rgba(184,157,255,.25);}
+  .about-card h3{
+    font-family:'Bagel Fat One',cursive;color:var(--pink-deep);
+    font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:8px;
+  }
+  .about-card p{font-size:15px;line-height:1.75;color:var(--soft-ink);}
+  .about-card .corner-deco{
+    position:absolute;top:-20px;right:-20px;width:80px;height:80px;
+    background:radial-gradient(circle,var(--lavender) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .about-card.wide{grid-column:1/-1;text-align:center;}
+  .about-card.wide p{font-family:'Caveat',cursive;font-size:24px;line-height:1.5;color:var(--purple);}
+  .about-card.wide::before{content:'❝';font-size:60px;color:var(--pink-deep);line-height:0.5;display:block;}
+  .about-card.wide::after{content:'❞';font-size:60px;color:var(--pink-deep);line-height:0.5;display:block;}
+
+  /* ===== Skills ===== */
+  .skills-grid{
+    max-width:900px;margin:auto;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;
+  }
+  .skill-card{
+    background:rgba(255,255,255,.8);backdrop-filter:blur(10px);
+    padding:30px 20px;border-radius:24px;text-align:center;
+    border:2px solid #fff;
+    box-shadow:0 8px 24px rgba(255,158,196,.18);
+    transition:.4s;
+  }
+  .skill-card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 16px 32px rgba(184,157,255,.3);
+  }
+  .skill-icon{
+    width:70px;height:70px;border-radius:50%;
+    background:linear-gradient(135deg,var(--pink),var(--lavender));
+    margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-family:'Bagel Fat One',cursive;color:#fff;
+    box-shadow:0 6px 16px rgba(184,157,255,.3);
+  }
+  .skill-card h4{font-family:'Bagel Fat One',cursive;font-size:22px;color:var(--purple);}
+  .skill-card p{font-family:'Caveat',cursive;font-size:18px;color:var(--soft-ink);margin-top:4px;}
+
+  /* ===== Hobbies ===== */
+.hobby-grid{
+    max-width:1100px;margin:auto;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;
+  }
+  .hobby{
+    background:rgba(255,255,255,.8);backdrop-filter:blur(10px);
+    padding:28px 18px;border-radius:24px;text-align:center;
+    border:2px solid #fff;transition:.4s;cursor:pointer;
+    box-shadow:0 8px 22px rgba(255,158,196,.15);
+  }
+  .hobby:hover{
+    transform:translateY(-8px) rotate(3deg);
+    background:linear-gradient(135deg,var(--pink-deep),var(--lavender-deep));
+    color:#fff;
+  }
+  .hobby:hover h4,.hobby:hover p{color:#fff;}
+  .hobby .emoji{font-size:46px;display:block;margin-bottom:10px;}
+  .hobby h4{font-family:'Bagel Fat One',cursive;font-size:18px;color:var(--purple);}
+  .hobby p{font-family:'Caveat',cursive;font-size:16px;color:var(--soft-ink);margin-top:4px;}
+
+  /* ===== Quote section ===== */
+  .quote-wrap{max-width:820px;margin:auto;}
+  .quote{
+    background:linear-gradient(135deg,var(--pink-deep) 0%,var(--lavender-deep) 100%);
+    color:#fff;padding:50px 35px;border-radius:32px;
+    text-align:center;position:relative;
+    box-shadow:0 20px 45px rgba(184,157,255,.35);
+  }
+  .quote p{
+    font-family:'Caveat',cursive;font-size:30px;line-height:1.4;
+  }
+  .quote .sign{
+    display:block;font-size:22px;margin-top:14px;opacity:.9;
+  }
+  .quote::before{
+    content:'✦';position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    background:var(--blush);padding:0 12px;font-size:30px;color:var(--pink-deep);
+  }
+
+  /* ===== Contact ===== */
+  .contact{text-align:center;}
+  .contact-grid{
+    max-width:800px;margin:auto;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;
+  }
+  .contact-card{
+    background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+    padding:24px 16px;border-radius:22px;
+    border:2px solid #fff;text-decoration:none;color:var(--ink);
+    transition:.3s;display:flex;flex-direction:column;align-items:center;gap:8px;
+box-shadow:0 8px 22px rgba(255,158,196,.18);
+  }
+  .contact-card:hover{
+    transform:translateY(-6px) rotate(-2deg);
+    background:linear-gradient(135deg,var(--pink-deep),var(--lavender-deep));
+    color:#fff;
+  }
+  .contact-card .ic{
+    width:50px;height:50px;border-radius:50%;
+    background:linear-gradient(135deg,var(--pink),var(--lavender));
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+  }
+  .contact-card:hover .ic{background:rgba(255,255,255,.25);}
+  .contact-card h4{font-family:'Bagel Fat One',cursive;font-size:16px;}
+  .contact-card p{font-size:13px;word-break:break-all;}
+
+  .contact-quote{
+    font-family:'Caveat',cursive;font-size:26px;color:var(--purple);
+    margin-top:35px;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    background:linear-gradient(135deg,var(--purple),var(--lavender-deep));
+    color:#fff;text-align:center;padding:30px;
+    position:relative;z-index:5;
+  }
+  footer p{font-family:'Caveat',cursive;font-size:20px;}
+  footer .heart{color:var(--pink);}
+  footer small{display:block;opacity:.8;font-family:'Poppins',sans-serif;font-size:12px;margin-top:4px;}
+
+  /* ===== Responsive ===== */
+  @media (max-width:768px){
+    nav{gap:4px;padding:8px 12px;width:95%;justify-content:center;flex-wrap:wrap;}
+    nav a{font-size:12px;padding:5px 8px;}
+    .hero{padding-top:140px;}
+    .hero h1{font-size:52px;}
+    .art-circle{width:260px;height:260px;}
+    .art-emoji{font-size:50px;}
+    .art-title{font-size:24px;}
+    .sec-title h2{font-size:36px;}
+    .about-grid{grid-template-columns:1fr;}
+    .sticker.s2{left:-10px;}
+    .sticker.s1{right:-10px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- soft backgrounds -->
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<!-- subtle webs (cute spidey hint) -->
+<svg class="corner-web tl" viewBox="0 0 200 200">
+  <g stroke="#b89dff" stroke-width="1.2" fill="none">
+    <line x1="0" y1="0" x2="200" y2="200"/>
+    <line x1="0" y1="0" x2="200" y2="0"/>
+    <line x1="0" y1="0" x2="0" y2="200"/>
+    <line x1="0" y1="0" x2="200" y2="100"/>
+    <line x1="0" y1="0" x2="100" y2="200"/>
+    <path d="M30 0 Q40 30 0 30"/>
+    <path d="M60 0 Q70 60 0 60"/>
+    <path d="M100 0 Q110 100 0 100"/>
+    <path d="M140 0 Q150 140 0 140"/>
+  </g>
+</svg>
+<svg class="corner-web br" viewBox="0 0 200 200">
+  <g stroke="#ff9ec4" stroke-width="1.2" fill="none">
+    <line x1="0" y1="0" x2="200" y2="200"/>
+    <line x1="0" y1="0" x2="200" y2="0"/>
+    <line x1="0" y1="0" x2="0" y2="200"/>
+    <line x1="0" y1="0" x2="200" y2="100"/>
+    <line x1="0" y1="0" x2="100" y2="200"/>
+    <path d="M30 0 Q40 30 0 30"/>
+    <path d="M60 0 Q70 60 0 60"/>
+    <path d="M100 0 Q110 100 0 100"/>
+    <path d="M140 0 Q150 140 0 140"/>
+  </g>
+</svg>
+
+<!-- Navigation -->
+<nav>
+  <span class="logo">✦ Alka</span>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#hobbies">Hobbies</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hello">hello, lovely ♡</span>
+    <h1>I'm Alka G<span class="dot">.</span></h1>
+    <p class="tagline">"Curious heart, creative soul ✨<br>turning ideas into little wonders."</p>
+    <div class="badges">
+      <span class="badge">🎓 BCA · 3rd Year</span>
+</div>
+    <div class="about-card wide">
+      <p>I believe the best designs begin with curiosity and the courage to learn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="sec-title">
+    <h2>My Skills</h2>
+    <p>tools & languages I'm learning ♡</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">&lt;/&gt;</div>
+      <h4>HTML</h4>
+      <p>structuring the web</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">©</div>
+      <h4>C</h4>
+      <p>the classic basics</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">++</div>
+      <h4>C++</h4>
+      <p>object-oriented love</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <h4>Python</h4>
+      <p>simple & powerful</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☕</div>
+      <h4>Java</h4>
+      <p>strong & versatile</p>
+    </div>
+  </div>
+</section>
+
+<!-- Hobbies -->
+<section class="hobbies" id="hobbies">
+  <div class="sec-title">
+    <h2>Little Joys</h2>
+    <p>things that make my heart smile 🌸</p>
+  </div>
+  <div class="hobby-grid">
+    <div class="hobby">
+<span class="emoji">🎨</span>
+      <h4>Drawing</h4>
+      <p>filling pages with color</p>
+    </div>
+    <div class="hobby">
+      <span class="emoji">🎧</span>
+      <h4>Music</h4>
+      <p>cozy playlists on repeat</p>
+    </div>
+    <div class="hobby">
+      <span class="emoji">📓</span>
+      <h4>Journaling</h4>
+      <p>cute journals & crafts</p>
+    </div>
+    <div class="hobby">
+      <span class="emoji">✂️</span>
+      <h4>Crafting</h4>
+      <p>little handmade magic</p>
+    </div>
+    <div class="hobby">
+      <span class="emoji">🎬</span>
+      <h4>Movies</h4>
+      <p>my comfort escape</p>
+    </div>
+    <div class="hobby">
+      <span class="emoji">📖</span>
+      <h4>Reading</h4>
+      <p>getting lost in stories</p>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section>
+  <div class="quote-wrap">
+    <div class="quote">
+      <p>"I believe the best designs begin with curiosity<br>and the courage to learn."</p>
+      <span class="sign">— Alka ♡</span>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="sec-title">
+    <h2>Let's Connect</h2>
+    <p>say hi anytime ♡</p>
+  </div>
+  <div class="contact-grid">
+    <a href="mailto:alkag@example.com" class="contact-card">
+<div class="ic">✉️</div>
+      <h4>Email</h4>
+      <p>alkag@example.com</p>
+    </a>
+    <a href="tel:+910000000000" class="contact-card">
+      <div class="ic">📞</div>
+      <h4>Phone</h4>
+      <p>+91 00000 00000</p>
+    </a>
+    <a href="https://instagram.com/" target="_blank" class="contact-card">
+      <div class="ic">📸</div>
+      <h4>Instagram</h4>
+      <p>@your_handle</p>
+    </a>
+    <a href="https://linkedin.com/" target="_blank" class="contact-card">
+      <div class="ic">💼</div>
+      <h4>LinkedIn</h4>
+      <p>linkedin.com/in/alka</p>
+    </a>
+  </div>
+  <p class="contact-quote">"with a little curiosity, magic happens." ✨</p>
+</section>
+
+<footer>
+  <p>made with <span class="heart">♥</span> by Alka G</p>
+  <small>Internship Project · © 2026</small>
+</footer>
+
+<script>
+  // floating cute emojis
+  const emojis = ['🌸','♡','✨','🦋','🌷','🕷️','🕸️'];
+  for(let i=0;i<14;i++){
+    const f = document.createElement('div');
+    f.className = 'float';
+    f.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    f.style.left = Math.random()*100 + 'vw';
+    f.style.animationDuration = (10 + Math.random()*12) + 's';
+    f.style.animationDelay = (Math.random()*10) + 's';
+    f.style.fontSize = (14 + Math.random()*18) + 'px';
+    document.body.appendChild(f);
+  }
+
+  // reveal-on-scroll for cards
+  const cards = document.querySelectorAll('.about-card, .skill-card, .hobby, .contact-card, .quote');
+  cards.forEach(c=>{c.style.opacity=0;c.style.transform='translateY(30px)';c.style.transition='opacity .8s ease, transform .8s ease';});
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>{
+          e.target.style.opacity=1;
+          e.target.style.transform='translateY(0)';
+        }, i*60);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  cards.forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
